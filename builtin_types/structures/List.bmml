@@ -1,0 +1,87 @@
++-------------------------------------------------------------------------------------
+|    description:: List type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Ordered container that may contain duplicates.
+|
+builtin class List<V>
+    is_a Container<V>
+
+feature_group("access")
+
+    |
+    | Number of items in container.
+    |
+    func count: Integer
+        ;
+
+    |
+    | Return first element.
+    |
+    func first: V
+        pre_cond
+            not_empty: not is_empty ;
+        ;
+
+    |
+    | Return last element.
+    |
+    func last: V
+        pre_cond
+            not_empty: not is_empty ;
+        ;
+
+    |
+    | Return the nth item of the list. The value n is 1-based.
+    |
+    func item (n: Integer): V
+        pre_cond
+            index_valid: n > 0 ∧ n <= count;
+        ;
+
+feature_group ("comparison")
+
+    |
+    | Test for membership of a value T.
+    |
+    func has (v: V): Boolean
+        ;
+
+    |
+    | True if container is empty.
+    |
+    func is_empty: Boolean
+        ;
+
+    |
+    | Return a List all items matching the predicate function `test`. If no matches, an empty List is returned.
+    |
+    func match (test: (V) -> Boolean): List<V>
+        ;
+
+    |
+    | Return first item matching the predicate function test, or Void if no match.
+    |
+    func select (test: (V) -> Boolean): V
+        ;
+
+feature_group("transform")
+
+    |
+    | The list of the pairs of the items of this list and those of `other`, in order.
+    |
+    func zip (other: List<Any>): List<Pair<V, Any>>
+        ;
+
+end
+
+
+
+

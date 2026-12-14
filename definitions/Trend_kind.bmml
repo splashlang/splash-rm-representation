@@ -1,0 +1,39 @@
++-------------------------------------------------------------------------------------
+|    description:: Trend_kind class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Category of change in value over time.
+|
+enumeration Trend_kind
+    base_type String
+
+values
+
+    |
+    | Increase in value over a time period; a negative number indicates a decrease.
+    |
+    increase ("increase");
+
+    |
+    | Decrease in value over a time period; positive numbers indicate decrease; negative numbers
+    | indicate increase.
+    |
+    decrease ("decrease");
+
+    |
+    | Change in a value of a time period; +ve indicates increase; -ve indicates decrease.
+    |
+    change ("change");
+
+end
+
+

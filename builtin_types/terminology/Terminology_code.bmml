@@ -1,0 +1,35 @@
++-------------------------------------------------------------------------------------
+|    description:: Terminology_code type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+builtin class Terminology_code
+
+feature_group("attributes")
+
+    |
+    | Identifier of the terminology as a namespace, defined in the resource XXX.
+    | TODO: determine URI of the resource.
+    |
+    prop terminology_id : String;
+
+    |
+    | Version of the terminology; for SNOMED CT, this has to be the 'Edition'
+    |
+    prop terminology_version :? String;
+
+    |
+    | Code or code string of the term.
+    |
+    prop code_string : String;
+
+end
+
+
+
+

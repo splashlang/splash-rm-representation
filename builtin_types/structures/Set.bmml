@@ -1,0 +1,59 @@
++-------------------------------------------------------------------------------------
+|    description:: Set type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Unordered container that may not contain duplicates.
+|
+builtin class Set<V>
+    is_a Container<V>
+
+feature_group("access")
+
+    |
+    | Number of items in container.
+    |
+    func count: Integer
+        ;
+
+    |
+    | Return the nth item of the list. The value n is 1-based.
+    |
+    func item (n: Integer): V
+        pre_cond
+            index_valid: n > 0 ∧ n <= count;
+        ;
+
+feature_group ("comparison")
+
+    |
+    | Test for membership of a value T.
+    |
+    func has (v: V): Boolean
+        ;
+
+    |
+    | True if container is empty.
+    |
+    func is_empty: Boolean
+        ;
+
+    |
+    | Return a List all items matching the predicate function `test`. If no matches, an empty List is returned.
+    |
+    func match (test: (V) -> Boolean): List<V>
+        ;
+
+    |
+    | Return first item matching the predicate function test, or Void if no match.
+    |
+    func select (test: (V) -> Boolean): V
+        ;
+        
+end

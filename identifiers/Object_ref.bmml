@@ -1,0 +1,40 @@
++-------------------------------------------------------------------------------------
+|    description:: Object_ref class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+
+class Object_ref <T:Locatable>
+
+feature_group("attributes")
+
+    |
+    | Optional namespace in which target object id can be resolved.
+    |
+    prop namespace :? String ;
+
+    |
+    | Machine identifier of target object.
+    |
+    prop id : Object_id ;
+
+    |
+    | Resolved target object.
+    |
+    prop resolved :? T ;
+
+    |
+    | Optional path from object root to final target.
+    |
+    prop path :? String ;
+
+end
+
+
+
+

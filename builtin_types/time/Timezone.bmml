@@ -1,0 +1,59 @@
++-------------------------------------------------------------------------------------
+|    description:: Timezone type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| ISO8601 timezone string, in format:
+|
+| * Z | ±hh[mm]
+|
+| where:
+|
+| * hh is "00" - "23" (0-filled to two digits)
+| * mm is "00" - "59" (0-filled to two digits)
+| * Z is a literal meaning UTC (modern replacement for GMT), i.e. timezone +0000
+|
+builtin class Timezone
+    is_a Temporal
+
+feature_group("access")
+
+    |
+    | Extract the hour part of the date/time as an Integer, or return 0 if not present.
+    |
+    func hour: Integer
+        ;
+
+    |
+    | Extract the minute part of the date/time as an Integer, or return 0 if not present.
+    |
+    func minute: Integer
+        ;
+
+feature_group("status")
+
+    |
+    | Indicates whether minute part known.
+    |
+    func minute_unknown : Boolean 
+        ;
+    
+    |
+    | True if this date time is partial, i.e. if trailing end (right hand) value(s) is/are missing.
+    |
+    func is_partial: Boolean
+        do
+            Result := minute_unknown;
+        ;
+
+end
+
+
+
+

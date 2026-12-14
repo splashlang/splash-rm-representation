@@ -1,0 +1,47 @@
++-------------------------------------------------------------------------------------
+|    description:: Task_status class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Life cycle states of a task.
+|
+enumeration Task_status
+    base_type String
+
+values
+
+    |
+    | Task is planned but has not commenced execution.
+    |
+    planned ("planned");
+
+    |
+    | Task is in progress.
+    |
+    in_progress ("in_progress");
+
+    |
+    | Task execution is on hold; i.e. the Task is still considered active,
+    | but is not currently being worked on.
+    |
+    on_hold ("on_hold");
+
+    |
+    | Task was completed as intended.
+    |
+    completed ("completed");
+
+    |
+    | Task was abandoned.
+    |
+    abandoned ("abandoned");
+
+end
+
+

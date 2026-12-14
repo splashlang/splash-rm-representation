@@ -1,0 +1,22 @@
++-------------------------------------------------------------------------------------
+|    description:: Data_value class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Abstract parent of all complex data types.
+|
+abstract class Data_value 
+
+end
+
+
+
+

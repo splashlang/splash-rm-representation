@@ -1,0 +1,168 @@
++-------------------------------------------------------------------------------------
+|    description:: Duration type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Represents an ISO 8601 duration, which may have multiple parts from years down to seconds. 
+| The value attribute is a String in the format:
+|
+| * P[nnY][nnM][nnW][nnD][T[nnH][nnM][nnS]]
+|
+| Note: two deviations from ISO 8601 are supported: 1. to allow a negative sign, 
+| and 2. allowing the 'W' designator to be mixed with other designators.
+|
+builtin class Duration
+    is_a Temporal
+
+feature_group("access")
+
+    |
+    | Extract the year part of the duration as an Integer, or return 0 if not present.
+    |
+    func years: Integer
+        ;
+
+    |
+    | Extract the months part of the duration as an Integer, or return 0 if not present.
+    |
+    func months: Integer
+        ;
+
+    |
+    | Extract the days part of the duration as an Integer, or return 0 if not present.
+    |
+    func days: Integer
+        ;
+
+    |
+    | Extract the hours part of the duration as an Integer, or return 0 if not present.
+    |
+    func hours: Integer
+        ;
+
+    |
+    | Extract the minutes part of the duration as an Integer, or return 0 if not present.
+    |
+    func minutes: Integer
+        ;
+
+    |
+    | Extract the seconds part of the duration a Decimal, or return 0 if not present.
+    |
+    func seconds: Decimal
+        ;
+
+    |
+    | Extract the weeks part of the duration an Integer, or return 0 if not present.
+    |
+    func weeks: Integer
+        ;
+        
+feature_group("status")
+        
+    |
+    | Indicates whether month in year is unknown. If so, the date/time is of the form "YYYY".
+    |
+    func month_unknown: Boolean
+        do
+            Result := months = 0;
+        ;
+
+    |
+    | Indicates whether month in year is unknown. If so, the date/time is of the form "YYYY".
+    |
+    func week_unknown: Boolean
+        do
+            Result := weeks = 0;
+        ;
+        
+    |
+    | Indicates whether day in year is unknown. If so, the date/time is of the form "YYYY-MM".
+    |
+    func day_unknown: Boolean
+        do
+            Result := days = 0;
+        ;
+
+    |
+    | Indicates whether hour is unknown. If so, the date/time is of the form "YYYY-MM-DD".
+    |
+    func hour_unknown: Boolean
+        do
+            Result := hours = 0;
+        ;
+
+    |
+    | Indicates whether minutes is unknown. If so, the date/time is of the form "YYYY-MM-DDTHH".
+    |
+    func minute_unknown: Boolean
+        do
+            Result := minutes = 0;
+        ;
+
+    |
+    | Indicates whether seconds is unknown. If so, the date/time is of the form "YYYY-MM-DDTHH:MM".
+    |
+    func second_unknown: Boolean
+        do
+            Result := seconds = 0;
+        ;        
+        
+    |
+    | True if this date is partial, i.e. if seconds or more is missing.
+    |
+    func is_partial: Boolean
+        do
+            Result := month_unknown ∨ week_unknown ∨ day_unknown ∨ hour_unknown ∨ minute_unknown ∨ second_unknown;
+        ;        
+
+feature_group("computation")
+
+    |
+    | Arithmetic addition of a duration to a duration, via conversion to seconds, using 
+    | Time_definitions.Average_days_in_year and Time_definitions.Average_days_in_month.
+    |
+    func add (a_val: Duration): Date
+        alias "+";
+        ;
+
+    |
+    | Arithmetic subtraction of a duration from a duration, via conversion to seconds, using 
+    | Time_definitions.Average_days_in_year and Time_definitions.Average_days_in_month.
+    |
+    func subtract (a_diff: Duration): Date
+        alias "-";
+        ;
+
+    |
+    | Arithmetic multiplication a duration by a number.
+    |
+    func multiply (a_val: Decimal): Duration
+        alias "*";
+        ;
+
+    |
+    | Arithmetic division a duration by a number.
+    |
+    func divide (a_val: Decimal): Duration
+        alias "/";
+        ;
+
+    |
+    | Negative of current duration value.
+    |
+    func negated: Duration
+        alias "-";
+        ;
+
+end
+
+
+
+

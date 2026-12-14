@@ -1,0 +1,41 @@
++-------------------------------------------------------------------------------------
+|    description:: Parsable class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Encapsulated data in the form of parsable content, i.e. serial text in a formal language.
+|
+class Parsable
+    is_a Encapsulated
+
+feature_group("attributes")
+
+    |
+    | Text content, if provided inline. If Void, the content is at `url`.
+    |
+    prop text :? String;
+
+    |
+    | Formalism, i.e. language
+    |
+    | FIXME: probably needs to be a Terminology_code from a SPLASH terminology
+    |
+    prop formalism : String;
+
+feature_group ("infrastructure")
+
+    |
+    | Character encoding of `text`, if not UTF-8.
+    |
+    prop encoding :? Terminology_code «iana.character_sets»;
+					
+end
+

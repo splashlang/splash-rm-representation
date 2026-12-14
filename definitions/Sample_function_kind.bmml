@@ -1,0 +1,75 @@
++-------------------------------------------------------------------------------------
+|    description:: Sample_function_kind class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Mathematical function applied to values sampled over a time period.
+|
+enumeration Sample_function_kind
+    base_type String
+
+values
+
+    |
+    | Instantaneous value of a measurable variable (bfo:specifically dependent continuant)
+    |
+    actual ("actual");
+
+    |
+    | Minimum value of a measurable variable over some period of time.
+    |
+    minimum ("minimum");
+
+    |
+    | Maximum value of a measurable variable over some period of time.
+    |
+    maximum ("maximum");
+
+    |
+    | Statistical average of values over some period of time.
+    |
+    mean ("mean");
+
+    |
+    | Statistical mode of values over some period of time, i.e. most common value.
+    |
+    mode ("mode");
+
+    |
+    | Statistical median value in a series of measurements over a time period: value at N/2
+    | position in the series.
+    |
+    median ("median");
+
+    |
+    | Increase in value over a time period; a negative number indicates a decrease.
+    |
+    increase ("increase");
+
+    |
+    | Decrease in value over a time period; positive numbers indicate decrease; negative numbers
+    | indicate increase.
+    |
+    decrease ("decrease");
+
+    |
+    | Change in a value of a time period; +ve indicates increase; -ve indicates decrease.
+    |
+    change ("change");
+
+    |
+    | Accumuated total of values measured over a time period.
+    |
+    total ("total");
+
+end
+
+

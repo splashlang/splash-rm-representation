@@ -1,0 +1,30 @@
++-------------------------------------------------------------------------------------
+|    description:: Temporal type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Abstract ancestor type of ISO 8601 types, defining interface for 'extended' and 
+| 'partial' concepts from ISO 8601.
+|
+abstract builtin class Temporal
+    is_a String
+
+feature_group("status")
+    
+    |
+    | True if this date time is partial, i.e. if trailing end (right hand) value(s) is/are missing.
+    |
+    abstract func is_partial: Boolean
+        ;
+
+end
+
+
+
+

@@ -1,0 +1,21 @@
++-------------------------------------------------------------------------------------
+|    description:: Numeric type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Numeric class, ancestor of data types expressed as a number.
+|
+abstract builtin class Numeric
+    is_a Comparable
+
+end
+
+
+
+

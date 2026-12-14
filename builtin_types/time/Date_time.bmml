@@ -1,0 +1,197 @@
++-------------------------------------------------------------------------------------
+|    description:: Date_time type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Represents an ISO 8601 date/time (extended form), including partial variants. Value matches:
+|
+| * YYYY-MM-DDThh:mm:ss[.sss][Z | ±hh[:mm]]
+| * or a partial variant.
+|
+| See valid_iso8601_date_time() for validity.
+|
+| Note that this class includes 2 deviations from ISO 8601:2004:
+|
+| * for partial date/times, any part of the date/time up to the month may be missing, not 
+|   just seconds and minutes as in the standard;
+| * the time 24:00:00 is not allowed, since it would mean the date was really on the next day.
+|
+builtin class Date_time
+    is_a Temporal
+
+feature_group("attributes")
+
+    |
+    | Extract the year part of the date/time as an Integer.
+    |
+    func year: Integer
+        ;
+
+    |
+    | Extract the month part of the date/time as an Integer, or return 0 if not present.
+    |
+    func month: Integer
+        ;
+
+    |
+    | Extract the day part of the date/time as an Integer, or return 0 if not present.
+    |
+    func day: Integer
+        ;
+
+    |
+    | Extract the hour part of the date/time as an Integer, or return 0 if not present.
+    |
+    func hour: Integer
+        ;
+
+    |
+    | Extract the minute part of the date/time as an Integer, or return 0 if not present.
+    |
+    func minute: Integer
+        ;
+
+    |
+    | Extract the second part of the date/time a Decimal, or return 0 if not present.
+    |
+    func second: Decimal
+        ;
+
+    |
+    | True if there is a timezone.
+    |
+    func has_timezone: Boolean
+        ;
+
+    |
+    | Extract the timezone.
+    |
+    func timezone: Timezone
+        pre_cond
+            timezone_exists: has_timezone ;
+        ;
+
+feature_group("status")
+
+    |
+    | Indicates whether month in year is unknown. If so, the date/time is of the form "YYYY".
+    |
+    func month_unknown: Boolean
+        do
+            Result := month = 0;
+        ;
+
+    |
+    | Indicates whether day in year is unknown. If so, the date/time is of the form "YYYY-MM".
+    |
+    func day_unknown: Boolean
+        do
+            Result := day = 0;
+        ;
+
+    |
+    | Indicates whether hour is unknown. If so, the date/time is of the form "YYYY-MM-DD".
+    |
+    func hour_unknown: Boolean
+        do
+            Result := hour = 0;
+        ;
+
+    |
+    | Indicates whether minutes is unknown. If so, the date/time is of the form "YYYY-MM-DDTHH".
+    |
+    func minute_unknown: Boolean
+        do
+            Result := minute = 0;
+        ;
+
+    |
+    | Indicates whether seconds is unknown. If so, the date/time is of the form "YYYY-MM-DDTHH:MM".
+    |
+    func second_unknown: Boolean
+        do
+            Result := second = 0;
+        ;
+
+    |
+    | True if this date is partial, i.e. if seconds or more is missing.
+    |
+    func is_partial: Boolean
+        do
+            Result := month_unknown ∨ day_unknown ∨ hour_unknown ∨ minute_unknown ∨ second_unknown;
+        ;
+
+feature_group("computation")
+
+    |
+    | Arithmetic addition of a duration to a date/time.
+    |
+    func add (a_diff: Duration): Date
+        alias "+";
+        ;
+
+    |
+    | Arithmetic subtraction of a duration from a date/time.
+    |
+    func subtract (a_diff: Duration): Date
+        alias "-";
+        ;
+
+    |
+    | Arithmetic difference of two date/times.
+    |
+    func diff (a_date: Date): Duration
+        alias "-";
+        ;
+
+    |
+    | Addition of nominal duration represented by `a_diff`. For example, a duration 
+    | of 'P1Y' means advance to the same date next year, with the exception of the 
+    | date 29 February in a leap year, to which the addition of a nominal year will 
+    | result in 28 February of the following year. Similarly, 'P1M' is understood 
+    | here as a nominal month, the addition of which will result in one of:
+    |
+    | * the same day in the following month, if it exists, or;
+    | * one or two days less where the following month is shorter, or;
+    | * in the case of adding a month to the date 31 Jan, the result will be 28 Feb 
+    |   in a non-leap year (i.e. three less) and 29 Feb in a leap year (i.e. two less).
+    |
+    func add_nominal (a_diff: Duration): Date_time
+        alias "++";
+        ;
+
+    |
+    | Subtraction of nominal duration represented by `a_diff`. See add_nominal() for 
+    | semantics
+    |
+    func subtract_nominal (a_diff: Duration): Date_time
+        alias "--";
+        ;
+
+invariant
+
+    year_valid: Time_definitions.valid_year (year);
+
+    month_valid: ¬month_unknown ⇒ Time_definitions.valid_month (month);
+
+    day_valid: ¬day_unknown ⇒ Time_definitions.valid_day (year, month, day);
+
+    hour_valid: ¬hour_unknown ⇒ Time_definitions.valid_hour (hour, minute, second);
+
+    minute_valid: ¬minute_unknown ⇒ Time_definitions.valid_minute (minute);
+
+    second_valid: ¬second_unknown ⇒ Time_definitions.valid_second (second);
+
+    partial_validity: month_unknown ⇒ day_unknown;
+
+end
+
+
+
+

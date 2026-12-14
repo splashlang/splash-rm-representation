@@ -1,0 +1,29 @@
++-------------------------------------------------------------------------------------
+|    description:: Object_id class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Globally unique identifier for an information instance of any kind. Specific semantics
+| defined in descendants.
+|
+abstract class Object_id
+    is_a String
+
+feature_group("attributes")
+
+    |
+    | True if `id_string` is valid according to the scheme of this identifier type.
+    |
+    abstract func valid_identifier(id_string: String)  : Boolean ;
+
+end
+
+
+
+

@@ -1,0 +1,66 @@
++-------------------------------------------------------------------------------------
+|    description:: Pathable class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| The `Pathable` class defines the pathing capabilities used by most classes 
+| in the SPLASH reference model, mostly via inheritance of `Locatable`. The defining
+| characteristics of `Pathable` objects are that they can locate child objects using 
+| paths, and they know their parent object in a compositional hierarchy. 
+|
+| The `parent` feature is defined as abstract in the model, and may be implemented in any way 
+| convenient.
+|
+| Based on the https://specifications.openehr.org/releases/RM/development/common.html#_pathable_class[openEHR `PATHABLE` class^].
+|
+abstract class Pathable 
+
+feature_group("infrastructure")
+
+    |
+    | Return items at a path, assuming it exists. Always returns a container,
+    | even if there is only one item.
+    |
+    abstract func items_at_path (a_path: String) : List<Pathable>
+        pre_cond
+            path_exists: has_item_at_path (a_path);
+        ;
+
+    |
+    | True if this node has the path below it `a_path`.
+    |
+    abstract func has_path (a_path: String) : Boolean
+        ;
+
+    |
+    | True if there is an item at path `a_path`.
+    |
+    abstract func has_item_at_path (a_path: String) : Boolean
+        ;
+
+    |
+    | Parent of this node in a compositional hierarchy.
+    |
+    abstract parent : Pathable ;
+
+    |
+    | True if this node has a parent in the compositional hierarchy.
+    |
+    func has_parent : Boolean
+        do
+            Result := ∃parent;
+        ;
+
+end
+
+
+
+

@@ -1,0 +1,19 @@
++-------------------------------------------------------------------------------------
+|    description:: Coumpound_measurable class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Measurable that consists of multiple elements.
+|
+abstract class Compound_measurable
+    is_a Measurable
+
+end

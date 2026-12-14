@@ -1,0 +1,58 @@
++-------------------------------------------------------------------------------------
+|    description:: Object_version_id class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Globally unique identifier for an information instance, which may represent a version within
+| a series of versions. Lexical form:
+|
+|   object_id '::' creating_system_id '::' version_tree_id
+|
+class Object_version_id
+    is_a Object_id
+
+feature_group("attributes")
+
+    |
+    | Unique identifier for logical object of which this identifier identifies one version;
+    | normally the object_id will be the unique identifier of the version container containing
+    | the version referred to by this instance.
+    |
+    func object_id : Uuid ;
+
+    |
+    | Identifier of the system that created the Version corresponding to this Object version id.
+    |
+    func creating_system_id  : Internet_id ;
+
+    |
+    | Tree identifier of this version with respect to other versions in the same version tree,
+    | as either 1 or 3 part dot-separated numbers, e.g. 1 , 2.1.4 .
+    |
+    func version_tree_id  : Version_tree_id ;
+
+feature_group("status")
+
+    |
+    | True if this version identifier represents a branch.
+    |
+    func is_branch  : Boolean ;
+
+feature_group("validation")
+
+    |
+    | True if `id_string` is a object version id.
+    |
+    func valid_identifier(id_string: String)  : Boolean ;
+
+end
+
+
+
+

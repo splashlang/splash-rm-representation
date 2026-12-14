@@ -1,0 +1,31 @@
++-------------------------------------------------------------------------------------
+|    description:: Terminology_term type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+builtin class Terminology_term
+
+feature_group("attributes")
+
+    |
+    | Terminology code.
+    |
+    prop concept : Terminology_code;
+
+    |
+    | Associated description from the terminology; if there is more than one, e.g.
+    | preferred and non-preferred, this is the one chosen at the creation of this
+    | instance.
+    |
+    prop description : String;
+
+end
+
+
+
+

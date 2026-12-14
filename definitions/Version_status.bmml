@@ -1,0 +1,48 @@
++-------------------------------------------------------------------------------------
+|    description:: Version_status class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Standard version statuses, as used in schemes like semvar.org, and most open source software.
+|
+enumeration Version_status
+    base_type String
+
+values
+
+    |
+    | Alpha level artifact.
+    |
+    alpha ("alpha");
+
+    |
+    | Beta level artifact, i.e. close to reliable and usable by client code / artifacts.
+    |
+    beta ("beta");
+
+    |
+    | Release candidate artifact, i.e. only debugging is now occurring.
+    |
+    rc ("rc");
+
+    |
+    | Released artifact, i.e. only error fixes will be applied in future.
+    |
+    released ("released");
+
+    |
+    | New build of artifact.
+    |
+    build ("build");
+
+end
+
+

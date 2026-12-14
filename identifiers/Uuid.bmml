@@ -1,0 +1,30 @@
++-------------------------------------------------------------------------------------
+|    description:: Uuid class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Unique identifier. Should follow UUID 7 standard or later, to provide time-sorting
+| when used as a key.
+|
+builtin class Uuid
+    is_a String
+
+feature_group("validation")
+
+    |
+    | True if `id_string` is a valid UUID.
+    | TODO: what version.
+    |
+    func valid_identifier(id_string: String)  : Boolean ;
+
+end
+
+
+
+

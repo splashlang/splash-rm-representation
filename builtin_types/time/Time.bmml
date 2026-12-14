@@ -1,0 +1,105 @@
++-------------------------------------------------------------------------------------
+|    description:: Time type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Represents an ISO 8601 time, including partial forms. Value matches:
+|
+| * hh:mm:ss[.sss]
+| * or a partial variant.
+|
+| See valid_iso8601_time() for validity.
+|
+builtin class Time
+    is_a Temporal
+
+feature_group("access")
+
+    |
+    | Extract the hour part of the date/time as an Integer, or return 0 if not present.
+    |
+    func hour: Integer
+        ;
+
+    |
+    | Extract the minute part of the date/time as an Integer, or return 0 if not present.
+    |
+    func minute: Integer
+        ;
+
+    |
+    | Extract the second part of the date/time a Decimal, or return 0 if not present.
+    |
+    func second: Decimal
+        ;
+
+    |
+    | Indicates whether minutes is unknown. If so, the date/time is of the form "HH".
+    |
+    func minute_unknown: Boolean
+        do
+            Result := minute = 0;
+        ;
+
+    |
+    | Indicates whether seconds is unknown. If so, the date/time is of the form "HH:MM".
+    |
+    func second_unknown: Boolean
+        do
+            Result := second = 0;
+        ;
+
+feature_group("computation")
+
+    |
+    | Arithmetic addition of a duration to a time.
+    |
+    func add (a_diff: Duration): Time
+        alias "+";
+        ;
+
+    |
+    | Arithmetic subtraction of a duration from a time.
+    |
+    func subtract (a_diff: Duration): Time
+        alias "-";
+        ;
+
+    |
+    | Arithmetic difference of two times.
+    |
+    func diff (a_val: Time): Duration
+        alias "-";
+        ;
+
+feature_group("status")
+
+    |
+    | True if this time is partial, i.e. if seconds or more is missing.
+    |
+    func is_partial: Boolean
+        do
+            Result := minute_unknown ∨ second_unknown;
+        ;
+
+invariant
+
+    hour_valid: Time_definitions.valid_hour (hour, minute, second);
+
+    minute_valid: ¬minute_unknown ⇒ Time_definitions.valid_minute (minute);
+
+    second_valid: ¬second_unknown ⇒ Time_definitions.valid_second (second);
+
+    partial_validity_minutes: minute_unknown ⇒ second_unknown;
+
+end
+
+
+
+

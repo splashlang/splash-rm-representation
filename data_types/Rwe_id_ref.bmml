@@ -1,0 +1,48 @@
++-------------------------------------------------------------------------------------
+|    description:: Rwe_id_ref class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Real world identifier, such as driving license, SSN (US), CPF (Brazil) etc.
+|
+| Adopted from openEHR `DV_IDENTIFIER` type.
+|
+class Rwe_id_ref 
+    is_a Data_value 
+
+feature_group ("attributes")
+
+    |
+    | Identifier string value.
+    |
+    prop identifier : String;
+
+    |
+    | Name of controlling or issuing organisation, e.g. "NHS England" for prescription
+    | identifiers in the UK. May be empty.
+    |
+    prop issuer : String;
+
+    |
+    | Name of organisation assigning the identifier, e.g. "Chiswick Health Practice"
+    | generates prescription identifiers via the EMR softare it uses. May be empty.
+    |
+    prop assigner : String;
+
+    |
+    | Optional identifier type, such as 'prescription', or 'Social Security Number'.
+    | One day a controlled vocabulary might be possible for this. May be empty.
+    |
+    prop type : String;
+
+end
+
+

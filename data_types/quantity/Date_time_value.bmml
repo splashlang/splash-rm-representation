@@ -1,0 +1,27 @@
++-------------------------------------------------------------------------------------
+|    description:: Date_time_value class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Wrapped form of `Date_time` in the `Data_value` hierarchy.
+|
+class Date_time_value 
+    is_a Temporal_value
+
+feature_group("attributes")
+
+    |
+    | Primitive data/time value.
+    |
+    prop value : Date_time;
+
+end
+

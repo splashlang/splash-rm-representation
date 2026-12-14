@@ -1,0 +1,38 @@
++-------------------------------------------------------------------------------------
+|    description:: Validity_kind class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Standard options for optionality of e.g. an instance value.
+|
+enumeration Validity_kind
+    base_type String
+
+values
+
+    |
+    | Item is mandatory, i.e. required for the instance to be valid.
+    |
+    mandatory ("mandatory");
+
+    |
+    | Item is optional in the instance.
+    |
+    optional ("optional");
+
+    |
+    | Item is prohibited for the instance to be valid.
+    |
+    prohibited ("prohibited");
+
+end
+
+

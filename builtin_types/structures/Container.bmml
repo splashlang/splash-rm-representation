@@ -1,0 +1,74 @@
++-------------------------------------------------------------------------------------
+|    description:: Container type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Abstract ancestor of container types whose items are addressable in some way.
+|
+abstract builtin class Container<V>
+
+feature_group("access")
+
+    |
+    | Number of items in container.
+    |
+    abstract func count: Integer
+        ;
+
+feature_group ("comparison")
+
+    |
+    | Test for membership of a value T.
+    |
+    abstract func has (v: V): Boolean
+        ;
+
+    |
+    | True if container is empty.
+    |
+    abstract func is_empty: Boolean
+        ;
+
+    |
+    | Return a List all items matching the predicate function `test`. If no matches, an empty List is returned.
+    |
+    abstract func match (test: (V) -> Boolean): List<V>
+        ;
+
+    |
+    | Return first item matching the predicate function test, or Void if no match.
+    |
+    abstract func select (test: (V) -> Boolean): V
+        ;
+
+feature_group ("iteration")
+
+    |
+    | Existential quantifier applied to container, taking one agent argument 
+    | test whose signature is (T): Boolean.
+    |
+    func there_exists (test: (V) -> Boolean): Boolean
+        alias 
+            "∃" ;
+        ;
+
+    |
+    | Universal quantifier applied to container, taking one agent argument test 
+    | whose signature is (v:T): Boolean.
+    |
+    func for_all(test: (V) -> Boolean): Boolean
+        alias 
+            "∀" ;
+        ;
+        
+end
+
+
+
+

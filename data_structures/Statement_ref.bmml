@@ -1,0 +1,43 @@
++-------------------------------------------------------------------------------------
+|    description:: Info_ref_node class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Type of Node representing a citation of a previously recorded item within a part of
+| a committed record such as a document.
+|
+class Statement_ref<T: Locatable>
+    is_a Info_item
+
+feature_group("attributes")
+
+    |
+    | Reference to the containing Record, e.g. a document or other commit-level entity.
+    |
+    prop record_ref : Object_ref<T> ;
+
+    |
+    | Reference to a section, statement or other specific sub-part of the record, in the form of a
+    | path relative to the containing record.
+    |
+    prop part_ref : String ;
+
+    |
+    | Optional reference to a fine-grained item within the Statement (for example a single Quantity), 
+    | if applicable; in the form of a path relative to the containing record.
+    |
+    prop item_ref :? String ;
+
+end
+
+
+
+

@@ -1,0 +1,36 @@
++-------------------------------------------------------------------------------------
+|    description:: Range class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Data value that expresses a range of values, from `lower` to `upper`. Either
+| `lower` or `upper` may be Void, but not both.
+|
+class Range <V:Ordered_value>
+    is_a Data_value
+
+feature_group("attributes")
+
+    |
+    | lower side of Range
+    |
+    prop lower :? V;
+
+    |
+    | upper side of Range
+    |
+    prop upper :? V;
+
+invariant
+
+    validity:  ∃lower ∨ ∃upper;
+
+end

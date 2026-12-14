@@ -1,0 +1,24 @@
++-------------------------------------------------------------------------------------
+|    description:: Occurrence_times_specifier class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Parent class of concrete types expressing occurrence times, with overall event count.
+|
+abstract class Occurrence_times_specifier
+
+feature_group("attributes")
+
+    prop event_count : Integer;
+
+    prop event_count_upper :? Integer;
+					  
+end

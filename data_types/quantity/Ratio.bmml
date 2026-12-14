@@ -1,0 +1,46 @@
++-------------------------------------------------------------------------------------
+|    description:: Ratio class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Measurable in the form of two numbers representing the relative numeric proportions
+| of two entities.
+|
+class Ratio 
+    is_a Compound_measurable
+
+feature_group("attributes")
+
+    |
+    | Numerator, i.e. left hand value.
+    |
+    prop numerator : Decimal;
+
+    |
+    | Denominator, i.e. right hand value.
+    |
+    prop denominator : Decimal;
+
+    |
+    | Kind of ratio.
+    |
+    prop type : Ratio_kind;
+
+    |
+    | Effective value of a ratio is the division of numerator / denominator.
+    |
+    func magnitude : Decimal
+        do
+            Result := numerator / numerator;
+        ;
+
+end
+

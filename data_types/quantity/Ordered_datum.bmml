@@ -1,0 +1,22 @@
++-------------------------------------------------------------------------------------
+|    description:: Ordered_datum class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Data values that can be ordered, and for which the '<' operation can in principle
+| be defined. Some subtypes have magnitude and quantitative operations can be defined.
+| The primary taxonomic split below this class is into pure value types and `Measured<V>`
+| where `V` is a pure value type. An `Ordered_datum` can thus be a pure or measured type.
+|
+abstract class Ordered_datum 
+    is_a Data_value
+
+end

@@ -1,0 +1,41 @@
++-------------------------------------------------------------------------------------
+|    description:: Measurable class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Data type for representing measurable values, i.e. continuous values of physical
+| Entities or Processes.
+|
+abstract class Measurable 
+    is_a Ordered_value
+
+feature_group("attributes")
+
+    |
+    | Magnitude of this datum.
+    |
+    abstract magnitude : Numeric;
+
+    |
+    | Precision with which `effective_value` is stated.
+    |
+    prop precision : Integer;
+
+    |
+    | Effective magnitude of any `Measurable` as a Decimal value.
+    |
+    func effective_value : Decimal
+        do
+            Result := magnitude;
+        ;
+
+    end
+

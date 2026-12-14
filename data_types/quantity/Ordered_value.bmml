@@ -1,0 +1,19 @@
++-------------------------------------------------------------------------------------
+|    description:: Ordered_value class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH data value model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Pure ordered data values, excluding any notion of measurement.
+|
+abstract class Ordered_value 
+    is_a Ordered_datum
+
+end

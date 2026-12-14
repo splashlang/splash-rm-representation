@@ -1,0 +1,75 @@
++-------------------------------------------------------------------------------------
+|    description:: Archetype_id class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Identifier for archetypes, represented as a value-constrained String type. Lexical form:
+|
+|     <rm_originator>-<rm_package>-<rm_entity>.<domain_concept>.v<version_id>
+|
+class Archetype_id 
+    is_a Object_id
+
+feature_group("definitions")
+
+    |
+    | Kotlin-style string template for full identifier.
+    |
+    const Template: String = "$rm_originator-$rm_package-$rm_entity.$domain_concept.v$version_id" ;
+
+feature_group("attributes")
+
+    |
+    | Globally qualified reference model entity, consisting of the pattern:
+    |   <rm_originator>-<rm_package>-<rm_entity>
+    |
+    | e.g. "splash-entity-Person", "openEHR-EHR-OBSERVATION".
+    |
+    func qualified_rm_entity: String ;
+
+    |
+    | Name of the concept represented by this archetype, including specialisation,
+    | e.g. "Biochemistry_result-cholesterol".
+    |
+    func domain_concept: String ;
+
+    |
+    | Organisation originating the reference model on which this archetype is based,
+    | e.g. "splash", "openEHR", "ISO_TC215", "HL7".
+    |
+    func rm_originator: String ;
+
+    |
+    | Name of the package within the reference model, e.g. "entity", "EHR", "iso13606".
+    |
+    func rm_package : String ;
+
+    |
+    | Name of the class to which this archetype is targeted, e.g. for SPLASH: "Folder",
+    | "Composition", "Section", "Observation".
+    |
+    func rm_entity : String ;
+
+    |
+    | Version of this archetype, in 3-part  semantic_version form, e.g. "1.0.3".
+    |
+    func version_id : String ;
+
+feature_group("validation")
+
+    |
+    | True if `id_string` is a valid archetype id.
+    |
+    func valid_identifier(id_string: String)  : Boolean ;
+
+end
+
+
+
+

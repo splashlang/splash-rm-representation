@@ -1,0 +1,64 @@
++-------------------------------------------------------------------------------------
+|    description:: Comparable type
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Comparable data type.
+|
+abstract builtin class Comparable
+
+feature_group ("operators")
+
+    |
+    | Arithmetic value comparison. Returns True if current object is less than `other`. This
+    | operator is effected and/or redefined in descendants to provide the appropriate ordering
+    | semantics for concrete types.
+    |
+    | In conjunction with `=`, enables the definition of the related functions
+    | `greater_than_()` etc.
+    |
+    func less_than (other : Comparable) : Boolean
+        alias "<" ;
+        ;
+
+    |
+    | True if current object less than or equal to `other`.
+    |
+    func less_than_or_equal (other : Comparable) : Boolean
+        alias
+            "<=", "≤" ;
+        post_cond
+            valid_result: ¬ (other < Self);
+        ;
+
+    |
+    | True if current object greater than `other`.
+    |
+    func greater_than (other : Comparable) : Boolean
+        alias
+            ">" ;
+        post_cond
+            valid_result: Result = (other < Self);
+        ;
+
+    |
+    | True if current object greater than or equal to `other`.
+    |
+    func greater_than_or_equal (other : Comparable) : Boolean
+        alias
+            ">=", "≥" ;
+        post_cond
+            valid_result: Result = (other <= Self);
+        ;
+
+end
+
+
+
+

@@ -1,0 +1,97 @@
++-------------------------------------------------------------------------------------
+|    description:: Node class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+import org.splashform:representation ;
+
+|
+| Parent class of fine-grained representation of real-world phenomena. Each node is 
+| marked with an 'is-about' ontology code and an optional 'relation', indicating its
+| real-world relation to the containing data item.
+|
+abstract class Info_item
+    is_a Locatable
+
+feature_group("ontology")
+
+    |
+    | Is-about id of this item, indicating the ontological entity on which this
+    | info-item reports. Identifiers may come from e.g. an OBO ontology, FMA,
+    | RxNorm etc, or a terminology such as LOINC or SNOMED CT. Example:
+    |
+    | `obo::HP_0032224|ABO blood group|`
+    |
+    prop is_about : Terminology_term ;
+
+    |
+    | Relation id of this item, indicating the ontological relationship between
+    | this info-item and the one containing it. Identifiers may come from e.g. OBO
+    | Relations Ontology. Example:
+    |
+    | `obo::RO_0002410|causally related to|`
+    |
+    prop relation : Terminology_term ;
+
+feature_group("access")
+
+   	|
+   	| Value of this node. This is an atomic value that may be a true leaf value, or may 
+   	| summarise underlying deep structure, e.g. with a coded term or string.
+   	|
+    prop value : Data_value;
+
+   	|
+   	| Flavour of null value, e.g. `xx|unknown|`, `xx|no information|`, `xx|masked|`, 
+	   | and `xx|not applicable|.
+	   |
+    prop null_flavor :? Terminology_term «splashlang.NullFlavor» ;
+
+   	|
+   	| Optional specific reason for null value; if set, null_flavour must be set. Null 
+   	| reason may apply only to a minority of clinical data, commonly needed in reporting 
+   	| contexts.
+	   |
+    prop null_reason :? Text ;
+
+	   |
+	   | Ordered list of items containing further detailed description of this node.
+	   |
+    prop items : List<Info_item> ;
+
+feature_group("infrastructure")
+
+    |
+    | Return items at a path, assuming it exists. Always returns a container,
+    | even if there is only one item.
+    |
+    func items_at_path (a_path: String) : List<Pathable>
+        ;
+
+    |
+    | True if this node has the path below it `a_path`.
+    |
+    func has_path (a_path: String) : Boolean
+        ;
+
+    |
+    | True if there is an item at path `a_path`.
+    |
+    func has_item_at_path (a_path: String) : Boolean
+        ;
+
+    |
+    | Parent of this node in a compositional hierarchy.
+    |
+    prop parent : Locatable ;
+    
+end
+
+
+
+

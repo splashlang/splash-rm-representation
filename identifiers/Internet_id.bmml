@@ -1,0 +1,29 @@
++-------------------------------------------------------------------------------------
+|    description:: Internet_id class
+|    documentation:: https://splashlang.org
+|    keywords::    SPLASH representation model
+|    author::      Thomas Beale <thomas.beale@splashform.org>
+|    support::     https://github.com/splashlang/splashlang-bmm/issues
+|    copyright::   Copyright (c) 2025- SPLASHFORM <https://www.splashform.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/LICENSE-2.0.html>
++-------------------------------------------------------------------------------------
+
+|
+| Reverse Domain name identifier, as specified by {rfc1034}[IETF RFC 1034^], defined as
+| a value-constrained String.
+|
+builtin class Internet_id
+    is_a Object_id
+
+feature_group("validation")
+
+    |
+    | True if `id_string` is a internet id.
+    |
+    func valid_identifier(id_string: String)  : Boolean ;
+
+end
+
+
+
+
