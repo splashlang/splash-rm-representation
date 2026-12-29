@@ -20,7 +20,7 @@ feature_group("attributes")
     |
     | Type of range, e.g. 'normal', 'critical' etc.
     |
-    prop type : Terminology_term «splashlang.ReferenceRangeMeaning»;
+    prop type : Terminology_term «splash.reference_range_meaning»;
 
     |
     | The value range.

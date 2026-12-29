@@ -58,7 +58,7 @@ feature_group("runtime")
     | Note that the reference ranges will often differ with the subject, e.g. with 
     | sex, pregnant status, race, age etc.
     |
-    prop interpretation :? Coded_text «splashlang.QuantitativeInterpretation»;
+    prop interpretation :? Coded_text «splash.quantitative_interpretation»;
 
     |
     | Ideally in the form 'text <URI>', indicating an authoritative definition of the

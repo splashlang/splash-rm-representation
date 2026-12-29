@@ -50,7 +50,7 @@ feature_group("access")
    	| Flavour of null value, e.g. `xx|unknown|`, `xx|no information|`, `xx|masked|`, 
 	   | and `xx|not applicable|.
 	   |
-    prop null_flavor :? Terminology_term «splashlang.NullFlavor» ;
+    prop null_flavor :? Terminology_term «splash.null_flavour» ;
 
    	|
    	| Optional specific reason for null value; if set, null_flavour must be set. Null 
@@ -65,25 +65,6 @@ feature_group("access")
     prop items : List<Info_item> ;
 
 feature_group("infrastructure")
-
-    |
-    | Return items at a path, assuming it exists. Always returns a container,
-    | even if there is only one item.
-    |
-    func items_at_path (a_path: String) : List<Pathable>
-        ;
-
-    |
-    | True if this node has the path below it `a_path`.
-    |
-    func has_path (a_path: String) : Boolean
-        ;
-
-    |
-    | True if there is an item at path `a_path`.
-    |
-    func has_item_at_path (a_path: String) : Boolean
-        ;
 
     |
     | Parent of this node in a compositional hierarchy.

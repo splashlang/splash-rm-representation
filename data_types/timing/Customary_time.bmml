@@ -22,7 +22,7 @@ feature_group("attributes")
     |
     | Reference event, such as 'meals'.
     |
-    prop reference_event : Terminology_term «splash.TimingEvent»;
+    prop reference_event : Terminology_term «splash.timing_event»;
 
     |
     | Time offset with respect to reference event, e.g. 1 hour.
