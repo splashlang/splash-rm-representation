@@ -26,30 +26,9 @@ abstract class Pathable
 feature_group("infrastructure")
 
     |
-    | Return items at a path, assuming it exists. Always returns a container,
-    | even if there is only one item.
-    |
-    abstract func items_at_path (a_path: String) : List<Pathable>
-        pre_cond
-            path_exists: has_item_at_path (a_path);
-        ;
-
-    |
-    | True if this node has the path below it `a_path`.
-    |
-    abstract func has_path (a_path: String) : Boolean
-        ;
-
-    |
-    | True if there is an item at path `a_path`.
-    |
-    abstract func has_item_at_path (a_path: String) : Boolean
-        ;
-
-    |
     | Parent of this node in a compositional hierarchy.
     |
-    abstract parent : Pathable ;
+    prop parent : Pathable ;
 
     |
     | True if this node has a parent in the compositional hierarchy.
