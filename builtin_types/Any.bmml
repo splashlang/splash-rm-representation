@@ -23,8 +23,6 @@ feature_group("builtin")
     func generating_type: String
         ;
 
-feature_group("comparison")
-
     |
     | Value equality: return True if this and `other` are attached to objects considered
     | to be equal in value.
