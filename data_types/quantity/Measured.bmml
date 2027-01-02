@@ -16,14 +16,8 @@ import org.splashform:representation ;
 | as well as relevant reference ranges.
 |
 class Measured <V: Measurable>
-    is_a Ordered_datum
 
 feature_group("attributes")
-
-    |
-    | The measured value.
-    |
-    prop value : V;
 
     |
     | Optional reference ranges for this Measurable, which can be used to classify

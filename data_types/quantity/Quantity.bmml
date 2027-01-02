@@ -31,4 +31,9 @@ feature_group("attributes")
     |
     prop units : Terminology_term;
 
+    |
+    | Details of measurement, where applicable.
+    |
+    prop measurement :? Measured<Quantity>;
+    
 end

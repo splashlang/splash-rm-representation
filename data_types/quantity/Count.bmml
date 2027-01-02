@@ -19,9 +19,14 @@ class Count
 
 feature_group("attributes")
 
-	|
-	| The count value.
-	|
+    |
+    | The count value.
+    |
     prop magnitude : Integer;
 
+    |
+    | Details of measurement, where applicable.
+    |
+    prop measurement :? Measured<Count>;
+    
 end

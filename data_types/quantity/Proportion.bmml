@@ -41,5 +41,11 @@ feature_group("attributes")
         do
             Result := numerator.magnitude / numerator.magnitude ;
         ;
+        
+    |
+    | Details of measurement, where applicable.
+    |
+    prop measurement :? Measured<Proportion>;
+            
 end
 

@@ -14,6 +14,6 @@ import org.splashform:representation ;
 | Pure ordered data values, excluding any notion of measurement.
 |
 abstract class Ordered_value 
-    is_a Ordered_datum
+    is_a Data_value
 
 end

@@ -27,10 +27,10 @@ feature_group("attributes")
     |
     | Unit mutiplier, usually:
     |
-    | * 1:          base currency units, i.e. $, £,
-    | * 1000:       thousands of base currency units, often rendered $40k
-    | * 10000000:   millions of base currency units, often rendered $40m
-    | * 10000000000:billions of base currency units, often rendered $40b
+    | * 1:           base currency units, i.e. $, £,
+    | * 1000:        thousands of base currency units, often rendered $40k
+    | * 10000000:    millions of base currency units, often rendered $40m
+    | * 10000000000: billions of base currency units, often rendered $40b
     | * etc.
     |
     prop unit: Integer;

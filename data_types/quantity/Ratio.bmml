@@ -42,5 +42,10 @@ feature_group("attributes")
             Result := numerator / numerator;
         ;
 
+    |
+    | Details of measurement, where applicable.
+    |
+    prop measurement :? Measured<Ratio>;
+    
 end
 

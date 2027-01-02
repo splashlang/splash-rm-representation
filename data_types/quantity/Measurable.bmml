@@ -37,5 +37,10 @@ feature_group("attributes")
             Result := magnitude;
         ;
 
-    end
+    |
+    | Details of measurement, where applicable.
+    |
+    prop measurement :? Measured<Measurable>;
+    
+end
 
